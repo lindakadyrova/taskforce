@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# macOS
+.DS_Store
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Java
+*.class
