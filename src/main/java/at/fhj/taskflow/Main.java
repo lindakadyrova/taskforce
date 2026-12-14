@@ -16,10 +16,7 @@ public class Main {
             frame.setSize(600, 400);
             frame.setLocationRelativeTo(null);
 
-            JLabel label = new JLabel(
-                "Welcome to TaskFlow",
-                SwingConstants.CENTER
-            );
+            JLabel label = new JLabel("Welcome to TaskFlow", SwingConstants.CENTER);
 
             frame.add(label);
             frame.setVisible(true);
