@@ -11,3 +11,12 @@ target/
 
 # Java
 *.class
+
+# TaskFlow runtime
+*.db
+*.sqlite
+taskflow-backup-*.json
+*.log
+
+# IDE
+out/
