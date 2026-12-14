@@ -1,93 +1,47 @@
-# TaskForce
+# TaskFlow
 
+TaskFlow is a cross-platform desktop task management application built with Java 17 and SQLite, featuring an embedded REST API for external tool synchronization. It helps employees organize, prioritize, and track their daily work with strict multi-user isolation, local data persistence, and instant filtering even at scale.
 
+---
 
-## Getting started
+## Key Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Authentication & User Management
+* **Multi-User Isolation:** Employees log in with a username and password and can only view and manage their own tasks.
+* **Administrator Console:** A dedicated `admin` account manages user creation (enforcing case-insensitive unique usernames) and password resets without access to personal task lists.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Task Lifecycle & Organization
+* **Full CRUD Operations:** Create, edit, and delete tasks with a **Title** (required, max 200 chars), **Description** (optional, max 1,024 chars), **Priority** (`HIGH`, `MEDIUM`, `LOW`), and **Due Date** (optional, cannot be set in the past).
+* **Status Workflow & Audit Trail:** Transition tasks between `OPEN`, `IN_PROGRESS`, and `DONE`. Every status change is logged chronologically with an exact timestamp in the task's detail view.
+* **Safe Deletion (Soft Delete):** Deleting a task requires confirmation and flags the record as deleted in the database—hiding it from all UI views, searches, and statistics while preserving data integrity.
+* **Smart Sorting & Startup Highlights:** Tasks are automatically sorted by priority (descending) and due date (ascending, with undated tasks last). On startup, overdue and due-today tasks are highlighted in a dedicated due-date view.
 
-## Add your files
+### Search, Filtering & Analytics
+* **Instant Filtering:** Filter tasks by status, priority, or due timeframe (*Overdue*, *Today*, *This Week*).
+* **Case-Insensitive Search:** Search across both task titles and descriptions.
+* **Statistics Overview:** View real-time counts per status alongside the total number of overdue tasks.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Data Persistence, Backup & REST API
+* **Crash-Safe SQLite Storage:** Every change is persisted immediately using atomic transactions so abrupt shutdowns never corrupt data or lose saved work.
+* **JSON Export:** Export all personal tasks—including full attributes and status history—to a timestamped local backup file (`taskflow-backup-YYYY-MM-DD_HH-mm.json`).
+* **Embedded REST API:** Synchronize tasks programmatically via HTTP endpoints protected by authentication and optimistic concurrency control (timestamp-based conflict detection).
 
-```
-cd existing_repo
-git remote add origin https://gitlab.itplus.fh-joanneum.at/study/msd/msd24w/students/s74e30/projwork/taskforce.git
-git branch -M main
-git push -uf origin main
-```
+---
 
-## Integrate with your tools
+## System Requirements & Performance
 
-* [Set up project integrations](https://gitlab.itplus.fh-joanneum.at/study/msd/msd24w/students/s74e30/projwork/taskforce/-/settings/integrations)
+* **Runtime:** Java 17 or higher
+* **Supported Operating Systems:** Windows, Linux, and macOS
+* **Database:** Embedded SQLite (zero external setup required)
+* **Performance Benchmarks:**
+  * Application startup and UI readiness in **≤ 2 seconds** with 100,000 tasks.
+  * Filter and search query execution in **≤ 100 ms** on 100,000 records.
 
-## Collaborate with your team
+---
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Getting Started
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. **Verify Java Installation**
+   Ensure Java 17+ is installed on your system:
+   ```bash
+   java -version
