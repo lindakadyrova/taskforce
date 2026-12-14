@@ -42,6 +42,17 @@ TaskFlow is a cross-platform desktop task management application built with Java
 ## Getting Started
 
 1. **Verify Java Installation**
+
    Ensure Java 17+ is installed on your system:
+
    ```bash
    java -version
+   ```
+
+2. **Build & Run**
+
+   Clone the repository and launch the application using your build tool (e.g., Maven or Gradle) or run the packaged JAR directly:
+
+   ```bash
+   java -jar taskflow.jar
+   ```
