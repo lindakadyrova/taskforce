@@ -53,11 +53,14 @@ public class MainWindow {
 
         JPanel contentHeader = new JPanel(new BorderLayout());
         contentHeader.setBackground(Color.WHITE);
-
+        contentHeader.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
         JLabel heading = new JLabel("My Tasks");
         heading.setFont(new Font("Arial", Font.BOLD, 24));
 
         JButton addTask = new JButton("+ Add Task");
+
+        addTask.setPreferredSize(new Dimension(120, 32));
+        addTask.setFont(new Font("Arial", Font.PLAIN, 13));
 
         contentHeader.add(heading, BorderLayout.WEST);
         contentHeader.add(addTask, BorderLayout.EAST);
