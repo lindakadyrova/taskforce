@@ -51,7 +51,6 @@ public class MainWindow {
         content.setBackground(Color.WHITE);
         content.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
 
-
         JPanel contentHeader = new JPanel(new BorderLayout());
         contentHeader.setBackground(Color.WHITE);
 
@@ -66,6 +65,19 @@ public class MainWindow {
         content.add(contentHeader, BorderLayout.NORTH);
 
         frame.add(content, BorderLayout.CENTER);
+
+        String[] columns = { "Task", "Priority", "Due Date", "Status" };
+
+        JTable taskTable = new JTable(
+                new Object[0][4],
+                columns);
+
+        taskTable.setRowHeight(35);
+        taskTable.getTableHeader().setFont(
+                new Font("Arial", Font.BOLD, 14));
+
+        JScrollPane scrollPane = new JScrollPane(taskTable);
+        content.add(scrollPane, BorderLayout.CENTER);
 
         frame.setVisible(true);
     }
