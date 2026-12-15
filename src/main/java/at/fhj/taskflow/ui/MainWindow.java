@@ -47,6 +47,26 @@ public class MainWindow {
 
         frame.add(sidebar, BorderLayout.WEST);
 
+        JPanel content = new JPanel(new BorderLayout());
+        content.setBackground(Color.WHITE);
+        content.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
+
+
+        JPanel contentHeader = new JPanel(new BorderLayout());
+        contentHeader.setBackground(Color.WHITE);
+
+        JLabel heading = new JLabel("My Tasks");
+        heading.setFont(new Font("Arial", Font.BOLD, 24));
+
+        JButton addTask = new JButton("+ Add Task");
+
+        contentHeader.add(heading, BorderLayout.WEST);
+        contentHeader.add(addTask, BorderLayout.EAST);
+
+        content.add(contentHeader, BorderLayout.NORTH);
+
+        frame.add(content, BorderLayout.CENTER);
+
         frame.setVisible(true);
     }
 }
