@@ -6,6 +6,7 @@ import javax.swing.*;
 public class MainWindow {
 
     public MainWindow() {
+
         JFrame frame = new JFrame("TaskFlow");
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -38,7 +39,7 @@ public class MainWindow {
 
         Dimension buttonSize = new Dimension(180, 40);
 
-        for (JButton button : new JButton[] {allTasks, today, overdue}) {
+        for (JButton button : new JButton[] { allTasks, today, overdue }) {
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
             sidebar.add(button);
@@ -59,6 +60,8 @@ public class MainWindow {
 
         JButton addTask = new JButton("+ Add Task");
 
+        addTask.addActionListener(e -> openAddTaskDialog(frame));
+
         addTask.setPreferredSize(new Dimension(120, 32));
         addTask.setFont(new Font("Arial", Font.PLAIN, 13));
 
@@ -69,7 +72,7 @@ public class MainWindow {
 
         frame.add(content, BorderLayout.CENTER);
 
-        String[] columns = {"Task", "Priority", "Due Date", "Status"};
+        String[] columns = { "Task", "Priority", "Due Date", "Status" };
 
         JTable taskTable = new JTable(new Object[0][4], columns);
 
@@ -80,5 +83,69 @@ public class MainWindow {
         content.add(scrollPane, BorderLayout.CENTER);
 
         frame.setVisible(true);
+    }
+
+    // Add Task Dialog
+    private void openAddTaskDialog(JFrame frame) {
+        JDialog dialog = new JDialog(frame, "Add New Task", true);
+
+        dialog.setSize(400, 400);
+        dialog.setLocationRelativeTo(frame);
+        dialog.setLayout(new BorderLayout());
+
+        JLabel title = new JLabel("Create a New Task");
+
+        JPanel content = new JPanel(new GridLayout(4, 2, 10, 10));
+        content.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        JTextField titleField = new JTextField();
+        JTextArea descriptionField = new JTextArea(3, 20);
+
+        JComboBox<String> priorityBox = new JComboBox<>(new String[] { "HIGH", "MEDIUM", "LOW" });
+
+        JTextField dueDateField = new JTextField();
+
+        content.add(new JLabel("Title:"));
+        content.add(titleField);
+
+        content.add(new JLabel("Description:"));
+        content.add(new JScrollPane(descriptionField));
+
+        content.add(new JLabel("Priority:"));
+        content.add(priorityBox);
+
+        content.add(new JLabel("Due Date (optional):"));
+        content.add(dueDateField);
+
+        dialog.add(title, BorderLayout.NORTH);
+        dialog.add(content, BorderLayout.CENTER);
+
+        JButton saveButton = new JButton("Save");
+        JButton cancelButton = new JButton("Cancel");
+
+        JPanel buttons = new JPanel();
+        buttons.add(saveButton);
+        buttons.add(cancelButton);
+
+        dialog.add(buttons, BorderLayout.SOUTH);
+
+        cancelButton.addActionListener(e -> dialog.dispose());
+
+        saveButton.addActionListener(e -> {
+            String taskTitle = titleField.getText().trim();
+
+            if (taskTitle.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        dialog,
+                        "Please enter a task title!",
+                        "Validation Error",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            JOptionPane.showMessageDialog(dialog, "Task created!");
+            dialog.dispose();
+        });
+        dialog.setVisible(true);
     }
 }
