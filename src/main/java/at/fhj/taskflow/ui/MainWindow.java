@@ -39,7 +39,7 @@ public class MainWindow {
 
         Dimension buttonSize = new Dimension(180, 40);
 
-        for (JButton button : new JButton[] { allTasks, today, overdue }) {
+        for (JButton button : new JButton[] {allTasks, today, overdue}) {
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
             sidebar.add(button);
@@ -72,7 +72,7 @@ public class MainWindow {
 
         frame.add(content, BorderLayout.CENTER);
 
-        String[] columns = { "Task", "Priority", "Due Date", "Status" };
+        String[] columns = {"Task", "Priority", "Due Date", "Status"};
 
         JTable taskTable = new JTable(new Object[0][4], columns);
 
@@ -101,7 +101,7 @@ public class MainWindow {
         JTextField titleField = new JTextField();
         JTextArea descriptionField = new JTextArea(3, 20);
 
-        JComboBox<String> priorityBox = new JComboBox<>(new String[] { "HIGH", "MEDIUM", "LOW" });
+        JComboBox<String> priorityBox = new JComboBox<>(new String[] {"HIGH", "MEDIUM", "LOW"});
 
         JTextField dueDateField = new JTextField();
 
