@@ -1,6 +1,6 @@
 # TaskFlow
 
-TaskFlow is a cross-platform desktop task management application built with Java 17 and SQLite, featuring an embedded REST API for external tool synchronization. It helps employees organize, prioritize, and track their daily work with strict multi-user isolation, local data persistence, and instant filtering even at scale.
+TaskFlow is a cross-platform task management application built with Java 25 and SQLite, featuring an embedded REST API for external tool synchronization. It helps employees organize, prioritize, and track their daily work with strict multi-user isolation, local data persistence, and instant filtering even at scale.
 
 ---
 
@@ -30,7 +30,7 @@ TaskFlow is a cross-platform desktop task management application built with Java
 
 ## System Requirements & Performance
 
-* **Runtime:** Java 17 or higher
+* **Runtime:** Java 25
 * **Supported Operating Systems:** Windows, Linux, and macOS
 * **Database:** Embedded SQLite (zero external setup required)
 * **Performance Benchmarks:**
@@ -43,7 +43,7 @@ TaskFlow is a cross-platform desktop task management application built with Java
 
 1. **Verify Java Installation**
 
-   Ensure Java 17+ is installed on your system:
+   Ensure Java 25 is installed on your system:
 
    ```bash
    java -version
@@ -51,8 +51,18 @@ TaskFlow is a cross-platform desktop task management application built with Java
 
 2. **Build & Run**
 
-   Clone the repository and launch the application using your build tool (e.g., Maven or Gradle) or run the packaged JAR directly:
-
    ```bash
-   java -jar taskflow.jar
+   ./mvnw package
+   java -cp target/classes at.fhj.taskflow.Main
    ```
+
+## Development
+
+Requires JDK 25. No Maven installation needed, use the wrapper:
+
+```bash
+./mvnw verify            # build, test, format check, coverage check (≥ 80 %)
+./mvnw spotless:apply    # format code
+```
+
+Coverage report: `target/site/jacoco/index.html`
