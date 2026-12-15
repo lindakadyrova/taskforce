@@ -26,6 +26,27 @@ public class MainWindow {
 
         frame.add(header, BorderLayout.NORTH);
 
+        // Sidebar
+        JPanel sidebar = new JPanel();
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBackground(new Color(240, 240, 240));
+        sidebar.setBorder(BorderFactory.createEmptyBorder(20, 15, 20, 15));
+
+        JButton allTasks = new JButton("All Tasks");
+        JButton today = new JButton("Today");
+        JButton overdue = new JButton("Overdue");
+
+        Dimension buttonSize = new Dimension(180, 40);
+
+        for (JButton button : new JButton[] { allTasks, today, overdue }) {
+            button.setMaximumSize(buttonSize);
+            button.setAlignmentX(Component.LEFT_ALIGNMENT);
+            sidebar.add(button);
+            sidebar.add(Box.createVerticalStrut(10));
+        }
+
+        frame.add(sidebar, BorderLayout.WEST);
+
         frame.setVisible(true);
     }
 }
