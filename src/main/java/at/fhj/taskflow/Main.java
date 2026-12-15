@@ -1,7 +1,7 @@
 package at.fhj.taskflow;
 
-import javax.swing.SwingUtilities;
 import at.fhj.taskflow.ui.MainWindow;
+import javax.swing.SwingUtilities;
 
 public class Main {
 
@@ -10,6 +10,6 @@ public class Main {
     }
 
     public static String getAppName() {
-    return "TaskFlow";
-}
+        return "TaskFlow";
+    }
 }

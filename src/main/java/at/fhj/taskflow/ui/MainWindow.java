@@ -1,7 +1,7 @@
 package at.fhj.taskflow.ui;
 
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class MainWindow {
 
@@ -38,7 +38,7 @@ public class MainWindow {
 
         Dimension buttonSize = new Dimension(180, 40);
 
-        for (JButton button : new JButton[] { allTasks, today, overdue }) {
+        for (JButton button : new JButton[] {allTasks, today, overdue}) {
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(Component.LEFT_ALIGNMENT);
             sidebar.add(button);
@@ -69,15 +69,12 @@ public class MainWindow {
 
         frame.add(content, BorderLayout.CENTER);
 
-        String[] columns = { "Task", "Priority", "Due Date", "Status" };
+        String[] columns = {"Task", "Priority", "Due Date", "Status"};
 
-        JTable taskTable = new JTable(
-                new Object[0][4],
-                columns);
+        JTable taskTable = new JTable(new Object[0][4], columns);
 
         taskTable.setRowHeight(35);
-        taskTable.getTableHeader().setFont(
-                new Font("Arial", Font.BOLD, 14));
+        taskTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
 
         JScrollPane scrollPane = new JScrollPane(taskTable);
         content.add(scrollPane, BorderLayout.CENTER);
