@@ -42,8 +42,7 @@ public class TaskService {
         task.setUpdatedAt(now);
 
         Task saved = taskRepository.save(task);
-        statusChangeRepository.save(
-                new StatusChange(0, saved.getId(), null, Status.OPEN, now));
+        statusChangeRepository.save(new StatusChange(0, saved.getId(), null, Status.OPEN, now));
         return saved;
     }
 
