@@ -1,6 +1,7 @@
 package at.fhj.taskflow.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Task {
     private int id;
@@ -11,6 +12,8 @@ public class Task {
     private LocalDate dueDate;
     private Status status;
     private boolean deleted;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     public Task() {
         this.status = Status.OPEN;
@@ -97,5 +100,21 @@ public class Task {
 
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }
