@@ -43,6 +43,8 @@ class TaskValidatorTest {
         assertTrue(validator.validateForCreate(task).isEmpty());
     }
 
+    // US 4 - Aufgabe erstellen
+    // Kriterium: Der Titel ist Pflicht und darf maximal 200 Zeichen lang sein.
     @Test
     void titleWith201CharactersIsInvalid() {
         Task task = validTask();
@@ -51,6 +53,8 @@ class TaskValidatorTest {
         assertEquals(List.of(TaskValidator.TITLE_TOO_LONG), validator.validateForCreate(task));
     }
 
+    // US 4 - Aufgabe erstellen
+    // Kriterium: Der Titel ist Pflicht und darf maximal 200 Zeichen lang sein.
     @ParameterizedTest
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "\t"})
@@ -77,6 +81,8 @@ class TaskValidatorTest {
         assertTrue(validator.validateForCreate(task).isEmpty());
     }
 
+    // US 4 - Aufgabe erstellen
+    // Kriterium: Die Beschreibung darf maximal 1024 Zeichen lang sein.
     @Test
     void descriptionWith1025CharactersIsInvalid() {
         Task task = validTask();
@@ -110,6 +116,8 @@ class TaskValidatorTest {
         assertTrue(validator.validateForCreate(task).isEmpty());
     }
 
+    // US 4 - Aufgabe erstellen
+    // Kriterium: Das Fälligkeitsdatum darf nicht in der Vergangenheit liegen.
     @Test
     void dueDateYesterdayIsInvalid() {
         Task task = validTask();
@@ -133,6 +141,8 @@ class TaskValidatorTest {
                 validator.validateForCreate(task));
     }
 
+    // US 5 - Aufgabe bearbeiten
+    // Kriterium: Beim Bearbeiten gelten dieselben Validierungsregeln wie beim Erstellen.
     @Test
     void overdueTaskCanBeEditedIfDueDateIsUnchanged() {
         Task original = validTask();

@@ -86,6 +86,9 @@ class TaskServiceTest {
                                 null, statusChangeRepository, new TaskValidator(clock), clock));
     }
 
+    // US 4 - Aufgabe erstellen
+    // Kriterium: Eine neue Aufgabe erhält automatisch eine eindeutige ID, einen
+    //            Erstellungszeitpunkt und den Status OFFEN.
     @Test
     void createTaskSetsDefaultsAndSaves() {
         when(taskRepository.save(any(Task.class)))
@@ -167,6 +170,8 @@ class TaskServiceTest {
         assertEquals(CREATED, updated.getCreatedAt());
     }
 
+    // US 1 - Anmelden
+    // Kriterium: Jeder Benutzer sieht und bearbeitet nur seine eigenen Aufgaben.
     @Test
     void updateTaskOfOtherUserThrowsNotFound() {
         givenStored(storedTask(OTHER_USER_ID, Status.OPEN));
@@ -214,6 +219,8 @@ class TaskServiceTest {
         verify(taskRepository, never()).save(any());
     }
 
+    // US 7 - Aufgabe löschen
+    // Kriterium: Gelöschte Aufgaben werden nur als gelöscht markiert und bleiben in der Datenbank.
     @Test
     void deleteTaskMarksTaskAsDeleted() {
         Task stored = storedTask(USER_ID, Status.OPEN);
@@ -244,6 +251,8 @@ class TaskServiceTest {
         assertThrows(TaskNotFoundException.class, () -> service.deleteTask(USER_ID, TASK_ID));
     }
 
+    // US 6 - Status einer Aufgabe ändern
+    // Kriterium: Jede Statusänderung wird mit Zeitstempel gespeichert.
     @Test
     void changeStatusSavesNewStatusAndHistoryEntry() {
         Task stored = storedTask(USER_ID, Status.OPEN);
