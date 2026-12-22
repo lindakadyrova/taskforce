@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS task (
     due_date TEXT,
     status TEXT DEFAULT 'OPEN' CHECK(status IN ('OPEN', 'IN_PROGRESS', 'DONE')),
     deleted INTEGER DEFAULT 0,
+    created_at TEXT,
+    updated_at TEXT,
     FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
 );
 
